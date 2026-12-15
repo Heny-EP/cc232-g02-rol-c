@@ -1,25 +1,8 @@
 # Declaraciones: Rol C
 
-Este archivo se completa en cada commit, con lo que ese commit agrega.
+Conceptos ajenos al curso que se consultaron con IA durante el desarrollo. Se completa en cada commit, con lo que ese commit agrega.
 
-## 1. Conceptos que no están en clase
-
-| Concepto | Dónde se usa | Por qué hacía falta | Fuente |
+| Concepto | Dónde se usa | Por qué hacía falta | Qué se consultó |
 |---|---|---|---|
-
-## 2. Conceptos que fue necesario investigar
-
-| Concepto | Para qué se investigó | Fuente consultada |
-|---|---|---|
-
-## 3. Código adaptado del curso
-
-| Archivo | Origen en el repositorio del curso | Cambios principales |
-|---|---|---|
-
-## 4. Código de otros roles
-
-| Archivo | Rol autor | Commit de origen | Cómo se usa aquí |
-|---|---|---|---|
-
-## 5. Uso de herramientas e IA
+| Puntaje entero en milésimas (aritmética de punto fijo) | `AlertRanking.Alert.score` (`long`) | Que puntajes iguales sean exactamente iguales y el desempate por id funcione | Por qué guardar 1.6 como 1600 evita errores de redondeo al comparar |
+| Multiconjunto | Invariante de `AlertHeap` y comprobación de S07 | Expresar que extraer del heap no pierde ni duplica alertas | Diferencia entre conjunto y multiconjunto, y cómo comprobar que se conserva |

@@ -40,5 +40,5 @@ results/              resultados
 
 ## Registro y declaraciones
 
-- [CONTRIBUTIONS.md](CONTRIBUTIONS.md): tareas, cambios, pruebas, SHA, colaboraciones y enlace a la integración.
-- [DECLARACIONES.md](DECLARACIONES.md): conceptos fuera del curso, conceptos investigados, código adaptado y uso de herramientas.
+- [CONTRIBUTIONS.md](CONTRIBUTIONS.md): tareas, cambios, pruebas, SHA, colaboraciones, código de compañeros que se usa, código adaptado del curso y enlace a la integración.
+- [DECLARACIONES.md](DECLARACIONES.md): conceptos ajenos al curso que se consultaron.
