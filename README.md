@@ -30,7 +30,10 @@ bash run.sh                  # compila src/ y ejecuta el programa principal
 ## Estructura
 
 ```text
-src/                  código
+src/c_ranking/        código del Rol C
+src/comun/            copia sin cambios del Rol A (repositorio global)
+src/a_ledger/         copia sin cambios del Rol A (repositorio global)
+src/b_grafo/          copia sin cambios del Rol B (repositorio global)
 tests/                pruebas
 docs/evidencia/C.md   ficha de evidencia (13 semanas)
 docs/research/C.md    investigación CS166 del Rol C

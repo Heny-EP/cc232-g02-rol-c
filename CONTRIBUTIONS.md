@@ -15,6 +15,7 @@
 | Tarea | Archivos | Pruebas | Estado |
 |---|---|---|---|
 | Heap y top-k de alertas (S07) | `src/c_ranking/AlertRanking.java` | Compila (`bash test.sh`). Comprobación a mano de S07: top-3 con empates = 40, 10, 20 (heapify y altas sucesivas); heapify 2026 comparaciones frente a 8194 | Implementada |
+| Incorporar desde el global las clases del bloque 1 (roles A y B) | `src/comun/`, `src/a_ledger/`, `src/b_grafo/` (7 archivos) | Copias idénticas al global; `bash test.sh` compila 8 archivos | Hecha |
 
 ## Registro de cambios
 
@@ -23,6 +24,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | Fecha y hora | SHA | Archivos | Qué cambió | Pruebas ejecutadas | Resultado |
 |---|---|---|---|---|---|
 | 2026-12-14 18:46 | `ad9a4cc` | estructura del repositorio | README, CONTRIBUTIONS, DECLARACIONES, fichas de evidencia e investigación, `run.sh`, `test.sh` | `bash test.sh` | Sin código todavía (esperado) |
+| 2026-12-14 22:13 | `8818be4` | `src/c_ranking/AlertRanking.java` | Heap top-k de alertas (S07), código adaptado del curso, 2 conceptos declarados | `bash test.sh` y comprobación a mano de S07 (9 casos) | Compila; S07 correcto |
 
 ## Colaboraciones
 
@@ -33,8 +35,15 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 
 Copias sin cambios, tomadas del repositorio global.
 
-| Archivo | Integrante y rol | Commit de origen en el global | Para qué se usa |
+| Archivo | Integrante y rol | Commit de origen en el global | Qué es |
 |---|---|---|---|
+| `src/comun/Transfer.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Transferencia: id, tick, origen, destino y monto en céntimos |
+| `src/comun/IntList.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Arreglo dinámico de enteros |
+| `src/a_ledger/ChainedHashMap.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Tabla hash con encadenamiento separado y rehashing (claves `long`, valores `int`) |
+| `src/a_ledger/ExactNeighborhoods.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Vecindarios exactos y Jaccard exacto |
+| `src/b_grafo/BalancedAccounts.java` | Steven Alexander Villanueva Navarro (Rol B) | `1f629f1` | Árbol AVL de ids de cuenta |
+| `src/b_grafo/NeighborhoodSimilarity.java` | Steven Alexander Villanueva Navarro (Rol B) | `12e6d9d` | Similitud de vecindarios (Jaccard) |
+| `src/b_grafo/OddSketch.java` | Steven Alexander Villanueva Navarro (Rol B) | `c1ecf93` | Odd Sketch para estimar Jaccard |
 
 ## Código adaptado del curso
 
