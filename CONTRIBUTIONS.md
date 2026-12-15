@@ -16,6 +16,7 @@
 |---|---|---|---|
 | Heap y top-k de alertas (S07) | `src/c_ranking/AlertRanking.java` | Compila (`bash test.sh`). Comprobación a mano de S07: top-3 con empates = 40, 10, 20 (heapify y altas sucesivas); heapify 2026 comparaciones frente a 8194 | Implementada |
 | Incorporar desde el global las clases del bloque 1 (roles A y B) | `src/comun/`, `src/a_ledger/`, `src/b_grafo/` (7 archivos) | Copias idénticas al global; `bash test.sh` compila 8 archivos | Hecha |
+| Map de frecuencias y Set de contrapartes (S10) | `src/c_ranking/AccountStats.java` | Compila (`bash test.sh`). Comprobación a mano de S10 con `updateCounts` (16 casos): frecuencia 1->2 = 3 y la inversa 2->1 = 1; N(1) = {2, 3} en hash y en AVL; al expirar, el conteo que llega a 0 sale del Map; resultado igual al recálculo | Implementada |
 
 ## Registro de cambios
 
@@ -25,6 +26,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 |---|---|---|---|---|---|
 | 2026-12-14 18:46 | `ad9a4cc` | estructura del repositorio | README, CONTRIBUTIONS, DECLARACIONES, fichas de evidencia e investigación, `run.sh`, `test.sh` | `bash test.sh` | Sin código todavía (esperado) |
 | 2026-12-14 22:13 | `8818be4` | `src/c_ranking/AlertRanking.java` | Heap top-k de alertas (S07), código adaptado del curso, 2 conceptos declarados | `bash test.sh` y comprobación a mano de S07 (9 casos) | Compila; S07 correcto |
+| 2026-12-14 22:59 | `766d5f9` | 7 archivos en `src/comun/`, `src/a_ledger/`, `src/b_grafo/` | Copia sin cambios del bloque 1 desde el global | `bash test.sh` y comparación con el global | Compila 8 archivos; copias idénticas |
 
 ## Colaboraciones
 
@@ -35,21 +37,22 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 
 Copias sin cambios, tomadas del repositorio global.
 
-| Archivo | Integrante y rol | Commit de origen en el global | Qué es |
-|---|---|---|---|
-| `src/comun/Transfer.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Transferencia: id, tick, origen, destino y monto en céntimos |
-| `src/comun/IntList.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Arreglo dinámico de enteros |
-| `src/a_ledger/ChainedHashMap.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Tabla hash con encadenamiento separado y rehashing (claves `long`, valores `int`) |
-| `src/a_ledger/ExactNeighborhoods.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Vecindarios exactos y Jaccard exacto |
-| `src/b_grafo/BalancedAccounts.java` | Steven Alexander Villanueva Navarro (Rol B) | `1f629f1` | Árbol AVL de ids de cuenta |
-| `src/b_grafo/NeighborhoodSimilarity.java` | Steven Alexander Villanueva Navarro (Rol B) | `12e6d9d` | Similitud de vecindarios (Jaccard) |
-| `src/b_grafo/OddSketch.java` | Steven Alexander Villanueva Navarro (Rol B) | `c1ecf93` | Odd Sketch para estimar Jaccard |
+| Archivo | Integrante y rol | Commit de origen en el global | Qué es | Dónde lo usa el Rol C |
+|---|---|---|---|---|
+| `src/comun/Transfer.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Transferencia: id, tick, origen, destino y monto en céntimos | `AccountStats.updateCounts` recibe la transferencia que entra o sale |
+| `src/comun/IntList.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Arreglo dinámico de enteros | `AccountStats.counterparts` devuelve las contrapartes en una `IntList` |
+| `src/a_ledger/ChainedHashMap.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Tabla hash con encadenamiento separado y rehashing (claves `long`, valores `int`) | Es el Map de `AccountStats`: `pairCount` y `neighbors[i]` |
+| `src/a_ledger/ExactNeighborhoods.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Vecindarios exactos y Jaccard exacto | No lo usa directamente; lo necesita `NeighborhoodSimilarity` para compilar |
+| `src/b_grafo/BalancedAccounts.java` | Steven Alexander Villanueva Navarro (Rol B) | `1f629f1` | Árbol AVL de ids de cuenta | `AccountStats.orderedCounterparts`: Set ordenado de contrapartes |
+| `src/b_grafo/NeighborhoodSimilarity.java` | Steven Alexander Villanueva Navarro (Rol B) | `12e6d9d` | Similitud de vecindarios (Jaccard) | No lo usa directamente; lo necesita `BalancedAccounts` para compilar |
+| `src/b_grafo/OddSketch.java` | Steven Alexander Villanueva Navarro (Rol B) | `c1ecf93` | Odd Sketch para estimar Jaccard | No lo usa directamente; lo necesita `NeighborhoodSimilarity` para compilar |
 
 ## Código adaptado del curso
 
 | Archivo | Origen en el repositorio del curso | Cambios principales |
 |---|---|---|
 | `src/c_ranking/AlertRanking.java` | BinaryHeap de `semana07_heap/Semana07_Heap0.java` (`bubbleUp`) y `Semana07_Heap1.java` (`trickleDown`, `remove`, `heapify`); comparador con desempate de `semana13_integracion/Semana13_Integracion1.java` | Elementos `Alert` (cuenta y puntaje en milésimas); orden total: mayor puntaje primero y, si empatan, menor id; contadores de comparaciones e intercambios; dos formas de construir (heapify y altas sucesivas); `extractTop` para el top-k |
+| `src/c_ranking/AccountStats.java` | Map para contar frecuencias de `semana10_map_set/Semana10_MapSet0.java` (`get` y luego `put` con el conteo + 1); Set sin duplicados y elección entre tabla hash y árbol balanceado de `Semana10_MapSet1.java` | Clave del par (origen, destino) en un solo `long`; el conteo suma +1 al entrar una transferencia y −1 al salir, y la clave sale del Map al llegar a 0; el Set de contrapartes N(i) son las claves de `neighbors[i]`; variante ordenada con el AVL del Rol B; `diff` para comparar con un recálculo. Usa el `ChainedHashMap` del Rol A en lugar de `HashMap`/`HashSet`/`TreeSet` de Java |
 
 ## Enlace con la integración
 
