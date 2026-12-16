@@ -17,6 +17,8 @@
 | Heap y top-k de alertas (S07) | `src/c_ranking/AlertRanking.java` | Compila (`bash test.sh`). Comprobación a mano de S07: top-3 con empates = 40, 10, 20 (heapify y altas sucesivas); heapify 2026 comparaciones frente a 8194 | Implementada |
 | Incorporar desde el global las clases del bloque 1 (roles A y B) | `src/comun/`, `src/a_ledger/`, `src/b_grafo/` (7 archivos) | Copias idénticas al global; `bash test.sh` compila 8 archivos | Hecha |
 | Map de frecuencias y Set de contrapartes (S10) | `src/c_ranking/AccountStats.java` | Compila (`bash test.sh`). Comprobación a mano de S10 con `updateCounts` (16 casos): frecuencia 1->2 = 3 y la inversa 2->1 = 1; N(1) = {2, 3} en hash y en AVL; al expirar, el conteo que llega a 0 sale del Map; resultado igual al recálculo | Implementada |
+| Incorporar desde el global las clases del bloque 2 (roles A y B) y `CsvIO` | `src/a_ledger/`, `src/b_grafo/`, `src/comun/` (7 archivos) | Copias idénticas al global; `bash test.sh` compila 16 archivos | Hecha |
+| Bajas en el BST del corte de auditoría (S05) | `deactivateAccount` y `splice` dentro de `src/a_ledger/AccountOrder.java` (archivo del Rol A, según el plan del grupo) | Comprobación a mano de S05 (8 casos): cuenta ausente, hoja, nodo con un hijo (`splice`), raíz con dos hijos (sucesor 55), inorder = [20, 30, 55, 60, 70], vaciar el árbol, un solo nodo | Integrada en el archivo del Rol A |
 
 ## Registro de cambios
 
@@ -27,6 +29,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-14 18:46 | `ad9a4cc` | estructura del repositorio | README, CONTRIBUTIONS, DECLARACIONES, fichas de evidencia e investigación, `run.sh`, `test.sh` | `bash test.sh` | Sin código todavía (esperado) |
 | 2026-12-14 22:13 | `8818be4` | `src/c_ranking/AlertRanking.java` | Heap top-k de alertas (S07), código adaptado del curso, 2 conceptos declarados | `bash test.sh` y comprobación a mano de S07 (9 casos) | Compila; S07 correcto |
 | 2026-12-14 22:59 | `766d5f9` | 7 archivos en `src/comun/`, `src/a_ledger/`, `src/b_grafo/` | Copia sin cambios del bloque 1 desde el global | `bash test.sh` y comparación con el global | Compila 8 archivos; copias idénticas |
+| 2026-12-14 23:12 | `6ac4311` | `src/c_ranking/AccountStats.java` | Map de frecuencias y Set de contrapartes (S10), código adaptado del curso, 1 concepto declarado | `bash test.sh` y comprobación a mano de S10 (16 casos) | Compila 9 archivos; S10 correcto |
 
 ## Colaboraciones
 
@@ -46,6 +49,13 @@ Copias sin cambios, tomadas del repositorio global.
 | `src/b_grafo/BalancedAccounts.java` | Steven Alexander Villanueva Navarro (Rol B) | `1f629f1` | Árbol AVL de ids de cuenta | `AccountStats.orderedCounterparts`: Set ordenado de contrapartes |
 | `src/b_grafo/NeighborhoodSimilarity.java` | Steven Alexander Villanueva Navarro (Rol B) | `12e6d9d` | Similitud de vecindarios (Jaccard) | No lo usa directamente; lo necesita `BalancedAccounts` para compilar |
 | `src/b_grafo/OddSketch.java` | Steven Alexander Villanueva Navarro (Rol B) | `c1ecf93` | Odd Sketch para estimar Jaccard | No lo usa directamente; lo necesita `NeighborhoodSimilarity` para compilar |
+| `src/comun/CsvIO.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Lectura y escritura de archivos, formato decimal y huella SHA-256 | — |
+| `src/a_ledger/AccountOrder.java` | Marco Antonio Huamani Bonifacio (Rol A) | `6c2bff8` | BST del corte de auditoría por id de cuenta (S04 del Rol A) | Contiene la parte S05 del Rol C: `deactivateAccount` y `splice` (bajas en el BST); atribución registrada en el CONTRIBUTIONS del global |
+| `src/a_ledger/TransferIds.java` | Marco Antonio Huamani Bonifacio (Rol A) | `a084422` | Deduplicación de ids de transferencia (reenvío o conflicto) | — |
+| `src/a_ledger/TransferLedger.java` | Marco Antonio Huamani Bonifacio (Rol A) | `c371c75` | Registro de transferencias válidas (fuente de verdad) | — |
+| `src/a_ledger/TransferWindow.java` | Marco Antonio Huamani Bonifacio (Rol A) | `b8b3e6e` | Ventana de transferencias vigentes (lista doblemente enlazada) | — |
+| `src/b_grafo/AccountGraph.java` | Steven Alexander Villanueva Navarro (Rol B) | `ac09690` | Grafo de cuentas: BFS, DFS de tres colores y componentes | — |
+| `src/b_grafo/TransferBatch.java` | Steven Alexander Villanueva Navarro (Rol B) | `16a0e0c` | Lote con cola FIFO y reversión LIFO | — |
 
 ## Código adaptado del curso
 
@@ -56,7 +66,12 @@ Copias sin cambios, tomadas del repositorio global.
 
 ## Enlace con la integración
 
-| Campo | Valor |
-|---|---|
-| Repositorio global | https://github.com/Marco-H-B/CC232-Proyecto-Final |
-| SHA del global que contiene este aporte | |
+Repositorio global: https://github.com/Marco-H-B/CC232-Proyecto-Final
+
+Cada aporte se sube primero a este repositorio y después se copia sin cambios al global.
+
+| Aporte | Commit en este repositorio | Commit en el global |
+|---|---|---|
+| `src/c_ranking/AlertRanking.java` (S07) | `8818be4` | `ac7d069` |
+| `src/c_ranking/AccountStats.java` (S10) | `6ac4311` | `1d74f89` |
+| Registro de ambos en el CONTRIBUTIONS del global | — | `8315581` |
