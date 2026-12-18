@@ -24,7 +24,8 @@ bash test.sh --case S07      # una sola prueba: S05, S07, S10, S13, CS166C o BOR
 ## Ejecutar
 
 ```bash
-bash run.sh                  # compila src/ y ejecuta el programa principal
+bash run.sh                  # compila src/, procesa data/demo y deja la salida en results/demo/
+bash run.sh --input DIR --output DIR --k 5 --rule act    # otra entrada u otras opciones (ver src/c_ranking/Main.java)
 ```
 
 ## Estructura

@@ -22,6 +22,7 @@
 | Motor integrado y publicación de alertas (S13) | `src/c_ranking/FraudEngine.java` | Compila (`bash test.sh`). Pruebas S13 del modelo (11 casos): tras alta, reenvío y expiración, vistas y alertas = recálculo; cada alerta cita cuentas y transferencias vigentes; expirar hacia atrás se rechaza sin mutar; un lote con conflicto se revierte y el estado queda idéntico. Las pruebas S07 y S10 originales, que usan el motor, también pasan (23 casos) | Implementada |
 | Evaluación de las alertas con etiquetas separadas | `src/c_ranking/Evaluator.java` | Compila (`bash test.sh`). Comprobación a mano (12 casos): con `data/demo`, regla `sim` y k = 5 da 3 VP y 2 FP, precisión = recall = 0.6; invertir las etiquetas no cambia las alertas; sin alertas o sin positivos la métrica es NA; un `labels.csv` inválido se rechaza (cabecera, etiqueta, cuenta desconocida o repetida, campos) | Implementada |
 | Incorporar desde el global el bloque 3 del Rol A y los datos de demostración | `src/a_ledger/Generator.java`, `src/a_ledger/IbmImporter.java`, `data/demo/` | Copias idénticas al global; `bash test.sh` compila 20 archivos | Hecha |
+| Consola del flujo completo y campañas experimentales | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`; `run.sh` con `data/demo` por defecto | `bash run.sh`: 26 filas aceptadas, 1 reenvío, 4 rechazadas, 1 conflicto con su lote revertido; 5 alertas; precisión 0.6; verificación contra recálculo OK; salida en `results/demo/`, igual a la del modelo. `Main generate` + `run` sobre 64 cuentas: verificación OK. Entrada inexistente o k negativo: código de salida 2 | Implementada |
 
 ## Registro de cambios
 
@@ -36,6 +37,8 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-15 21:35 | `6104fcb` | 7 archivos en `src/a_ledger/`, `src/b_grafo/`, `src/comun/` | Copia sin cambios del bloque 2 y `CsvIO` desde el global; tarea S05 | `bash test.sh`, comparación con el global y comprobación a mano de S05 (8 casos) | Compila 16 archivos; copias idénticas; S05 correcto |
 | 2026-12-16 19:08 | `655f5f8` | `src/c_ranking/FraudEngine.java` | Motor integrado (S13), código adaptado del curso, 2 conceptos declarados; usos de las clases de los compañeros | `bash test.sh`; pruebas S13 y S05 del modelo (22 casos) y S07 y S10 originales (23 casos) | Compila 17 archivos; todo correcto |
 | 2026-12-17 19:52 | `e02cf7b` | `src/c_ranking/Evaluator.java` | Evaluación con precisión y recall, con las etiquetas separadas del motor | `bash test.sh` y comprobación a mano con `data/demo` (12 casos) | Compila 18 archivos; precisión 0.6 en demo |
+| 2026-12-17 20:05 | `b593bbd` | `DECLARACIONES.md` | 2 conceptos de `Evaluator`: precisión y recall, separación de etiquetas | — | — |
+| 2026-12-17 20:05 | `12bdb23` | `src/a_ledger/Generator.java`, `IbmImporter.java`, `data/demo/` | Copia sin cambios del bloque 3 y de los datos de demostración desde el global | `bash test.sh` y comparación con el global | Compila 20 archivos; copias idénticas |
 
 ## Colaboraciones
 
@@ -62,9 +65,9 @@ Copias sin cambios, tomadas del repositorio global.
 | `src/a_ledger/TransferWindow.java` | Marco Antonio Huamani Bonifacio (Rol A) | `b8b3e6e` | Ventana de transferencias vigentes (lista doblemente enlazada) | Ventana de transferencias vigentes de `FraudEngine` (alta, expiración y reversión) |
 | `src/b_grafo/AccountGraph.java` | Steven Alexander Villanueva Navarro (Rol B) | `ac09690` | Grafo de cuentas: BFS, DFS de tres colores y componentes | `publishAlerts` arma el grafo de la ventana: componentes, ciclo y alcance a 2 saltos (BFS) |
 | `src/b_grafo/TransferBatch.java` | Steven Alexander Villanueva Navarro (Rol B) | `16a0e0c` | Lote con cola FIFO y reversión LIFO | `FraudEngine.appendBatch` usa su cola FIFO y `replayBatch`; `FraudEngine` implementa `BatchTarget` |
-| `src/a_ledger/Generator.java` | Marco Antonio Huamani Bonifacio (Rol A) | `8573188` | Generador sintético de transferencias con semilla | — |
-| `src/a_ledger/IbmImporter.java` | Marco Antonio Huamani Bonifacio (Rol A) | `ec46d55` | Importador de datasets externos de IBM | — |
-| `data/demo/` (`accounts.csv`, `tx.csv`, `labels.csv`) | Marco Antonio Huamani Bonifacio (Rol A) | `7c4a922` | Datos de demostración: 12 cuentas, transferencias (con filas inválidas a propósito) y etiquetas | Comprobación a mano de `Evaluator` (precisión 0.6) |
+| `src/a_ledger/Generator.java` | Marco Antonio Huamani Bonifacio (Rol A) | `8573188` | Generador sintético de transferencias con semilla | `Main generate` crea datos sintéticos; `Benchmark` genera la entrada de cada corrida de las campañas |
+| `src/a_ledger/IbmImporter.java` | Marco Antonio Huamani Bonifacio (Rol A) | `ec46d55` | Importador de datasets externos de IBM | `Main import-ibm` convierte el archivo de IBM para la campaña externa |
+| `data/demo/` (`accounts.csv`, `tx.csv`, `labels.csv`) | Marco Antonio Huamani Bonifacio (Rol A) | `7c4a922` | Datos de demostración: 12 cuentas, transferencias (con filas inválidas a propósito) y etiquetas | Entrada por defecto de `bash run.sh`; comprobación a mano de `Evaluator` (precisión 0.6) |
 
 ## Código adaptado del curso
 
