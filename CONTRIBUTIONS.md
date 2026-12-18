@@ -24,6 +24,7 @@
 | Incorporar desde el global el bloque 3 del Rol A y los datos de demostración | `src/a_ledger/Generator.java`, `src/a_ledger/IbmImporter.java`, `data/demo/` | Copias idénticas al global; `bash test.sh` compila 20 archivos | Hecha |
 | Consola del flujo completo y campañas experimentales | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`; `run.sh` con `data/demo` por defecto | `bash run.sh`: 26 filas aceptadas, 1 reenvío, 4 rechazadas, 1 conflicto con su lote revertido; 5 alertas; precisión 0.6; verificación contra recálculo OK; salida en `results/demo/`, igual a la del modelo. `Main generate` + `run` sobre 64 cuentas: verificación OK. Entrada inexistente o k negativo: código de salida 2 | Implementada |
 | Pruebas del Rol C | `tests/TestsC.java`; `tests/Tests.java` (ejecutor con los casos del Rol C) | `bash test.sh`: 62 aserciones correctas, 0 fallidas (S05: 11, S07: 9, S10: 14, S13: 11, CS166C: 7, BORDES: 10). `bash test.sh --case S07` corre un solo caso; un caso inexistente sale con código 2 | Implementada |
+| Fichas de investigación CS166-C y de evidencia | `docs/research/C.md`, `docs/evidencia/C.md` | Trazas comprobadas ejecutando el código (S05, S07, S10, demo con ACT y SIM). Campaña `cs166` corrida con el código de este repositorio: la fila citada (256 cuentas, semilla 201) y el resumen coinciden con `results/summary/cs166.md` del global | Hecha |
 
 ## Registro de cambios
 
@@ -41,6 +42,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-17 20:05 | `b593bbd` | `DECLARACIONES.md` | 2 conceptos de `Evaluator`: precisión y recall, separación de etiquetas | — | — |
 | 2026-12-17 20:05 | `12bdb23` | `src/a_ledger/Generator.java`, `IbmImporter.java`, `data/demo/` | Copia sin cambios del bloque 3 y de los datos de demostración desde el global | `bash test.sh` y comparación con el global | Compila 20 archivos; copias idénticas |
 | 2026-12-17 20:31 | `39dc803` | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`, `run.sh`, `results/demo/` | Consola, campañas experimentales y resúmenes; `run.sh` con `data/demo` por defecto; 3 conceptos declarados | `bash run.sh`, `Main generate` + `run`, argumentos inválidos | 5 alertas, precisión 0.6, verificación OK; salida igual a la del modelo |
+| 2026-12-17 21:33 | `96ffa25` | `tests/TestsC.java`, `tests/Tests.java`, `tests/Check.java` | Pruebas del Rol C y su ejecutor | `bash test.sh` | 62 aserciones correctas, 0 fallidas |
 
 ## Colaboraciones
 
@@ -95,3 +97,4 @@ Cada aporte se sube primero a este repositorio y después se copia sin cambios a
 | Registro de `FraudEngine` en el CONTRIBUTIONS del global | — | `88ef6a9` |
 | `src/c_ranking/Evaluator.java` | `e02cf7b` | `4b5ec5e` |
 | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java` | `39dc803` | `7f2a217` |
+| `tests/TestsC.java` y el ejecutor común `tests/Tests.java` (completo, con los casos de A, B y C) | `96ffa25` | `d377f5a` |
