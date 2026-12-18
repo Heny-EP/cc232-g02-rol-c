@@ -20,6 +20,7 @@
 | Incorporar desde el global las clases del bloque 2 (roles A y B) y `CsvIO` | `src/a_ledger/`, `src/b_grafo/`, `src/comun/` (7 archivos) | Copias idénticas al global; `bash test.sh` compila 16 archivos | Hecha |
 | Bajas en el BST del corte de auditoría (S05) | `deactivateAccount` y `splice` dentro de `src/a_ledger/AccountOrder.java` (archivo del Rol A, según el plan del grupo) | Comprobación a mano de S05 (8 casos): cuenta ausente, hoja, nodo con un hijo (`splice`), raíz con dos hijos (sucesor 55), inorder = [20, 30, 55, 60, 70], vaciar el árbol, un solo nodo. Con `FraudEngine` (3 casos más): la cuenta sale del corte al expirar su única transferencia y el corte coincide con el recálculo | Integrada en el archivo del Rol A |
 | Motor integrado y publicación de alertas (S13) | `src/c_ranking/FraudEngine.java` | Compila (`bash test.sh`). Pruebas S13 del modelo (11 casos): tras alta, reenvío y expiración, vistas y alertas = recálculo; cada alerta cita cuentas y transferencias vigentes; expirar hacia atrás se rechaza sin mutar; un lote con conflicto se revierte y el estado queda idéntico. Las pruebas S07 y S10 originales, que usan el motor, también pasan (23 casos) | Implementada |
+| Evaluación de las alertas con etiquetas separadas | `src/c_ranking/Evaluator.java` | Compila (`bash test.sh`). Comprobación a mano (12 casos): con `data/demo`, regla `sim` y k = 5 da 3 VP y 2 FP, precisión = recall = 0.6; invertir las etiquetas no cambia las alertas; sin alertas o sin positivos la métrica es NA; un `labels.csv` inválido se rechaza (cabecera, etiqueta, cuenta desconocida o repetida, campos) | Implementada |
 
 ## Registro de cambios
 
@@ -32,6 +33,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-14 22:59 | `766d5f9` | 7 archivos en `src/comun/`, `src/a_ledger/`, `src/b_grafo/` | Copia sin cambios del bloque 1 desde el global | `bash test.sh` y comparación con el global | Compila 8 archivos; copias idénticas |
 | 2026-12-14 23:12 | `6ac4311` | `src/c_ranking/AccountStats.java` | Map de frecuencias y Set de contrapartes (S10), código adaptado del curso, 1 concepto declarado | `bash test.sh` y comprobación a mano de S10 (16 casos) | Compila 9 archivos; S10 correcto |
 | 2026-12-15 21:35 | `6104fcb` | 7 archivos en `src/a_ledger/`, `src/b_grafo/`, `src/comun/` | Copia sin cambios del bloque 2 y `CsvIO` desde el global; tarea S05 | `bash test.sh`, comparación con el global y comprobación a mano de S05 (8 casos) | Compila 16 archivos; copias idénticas; S05 correcto |
+| 2026-12-16 19:08 | `655f5f8` | `src/c_ranking/FraudEngine.java` | Motor integrado (S13), código adaptado del curso, 2 conceptos declarados; usos de las clases de los compañeros | `bash test.sh`; pruebas S13 y S05 del modelo (22 casos) y S07 y S10 originales (23 casos) | Compila 17 archivos; todo correcto |
 
 ## Colaboraciones
 
@@ -46,12 +48,12 @@ Copias sin cambios, tomadas del repositorio global.
 |---|---|---|---|---|
 | `src/comun/Transfer.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Transferencia: id, tick, origen, destino y monto en céntimos | `AccountStats.updateCounts` y `FraudEngine.apply` reciben la transferencia que entra o sale |
 | `src/comun/IntList.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Arreglo dinámico de enteros | `AccountStats.counterparts` devuelve las contrapartes; `FraudEngine` arma con ella los vecindarios y el corte |
-| `src/a_ledger/ChainedHashMap.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Tabla hash con encadenamiento separado y rehashing (claves `long`, valores `int`) | Es el Map de `AccountStats` (`pairCount`, `neighbors[i]`) y el índice cuenta → posición de `FraudEngine` |
+| `src/a_ledger/ChainedHashMap.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Tabla hash con encadenamiento separado y rehashing (claves `long`, valores `int`) | Es el Map de `AccountStats` (`pairCount`, `neighbors[i]`) y el índice cuenta → posición de `FraudEngine`, que también usa `Evaluator` |
 | `src/a_ledger/ExactNeighborhoods.java` | Marco Antonio Huamani Bonifacio (Rol A) | `9f2219e` | Vecindarios exactos y Jaccard exacto | `FraudEngine.verifyAgainstRecompute`: vecindarios exactos sin Map, para comparar |
 | `src/b_grafo/BalancedAccounts.java` | Steven Alexander Villanueva Navarro (Rol B) | `1f629f1` | Árbol AVL de ids de cuenta | `AccountStats.orderedCounterparts` (Set ordenado) y auditoría con AVL en `publishAlerts` |
 | `src/b_grafo/NeighborhoodSimilarity.java` | Steven Alexander Villanueva Navarro (Rol B) | `12e6d9d` | Similitud de vecindarios (Jaccard) | `FraudEngine.publishAlerts`: mejor pareja por Jaccard de cada cuenta (reglas `sim` y `sketch`) |
 | `src/b_grafo/OddSketch.java` | Steven Alexander Villanueva Navarro (Rol B) | `c1ecf93` | Odd Sketch para estimar Jaccard | Regla `sketch` de `publishAlerts`: estimación de Jaccard |
-| `src/comun/CsvIO.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Lectura y escritura de archivos, formato decimal y huella SHA-256 | `publishAlerts` da formato al Jaccard en los motivos de cada alerta |
+| `src/comun/CsvIO.java` | Marco Antonio Huamani Bonifacio (Rol A) | `f0cda70` | Lectura y escritura de archivos, formato decimal y huella SHA-256 | `publishAlerts` da formato al Jaccard en los motivos; `Evaluator` lee `labels.csv` y da formato a las métricas |
 | `src/a_ledger/AccountOrder.java` | Marco Antonio Huamani Bonifacio (Rol A) | `6c2bff8` | BST del corte de auditoría por id de cuenta (S04 del Rol A) | Corte de auditoría de `FraudEngine` (`addAccount`, `deactivateAccount`). Contiene la parte S05 del Rol C: `deactivateAccount` y `splice`; atribución registrada en el CONTRIBUTIONS del global |
 | `src/a_ledger/TransferIds.java` | Marco Antonio Huamani Bonifacio (Rol A) | `a084422` | Deduplicación de ids de transferencia (reenvío o conflicto) | `FraudEngine.apply` registra el id y distingue alta, reenvío o conflicto |
 | `src/a_ledger/TransferLedger.java` | Marco Antonio Huamani Bonifacio (Rol A) | `c371c75` | Registro de transferencias válidas (fuente de verdad) | Fuente de verdad de `FraudEngine`; `undo` retira la última y la verificación recalcula desde aquí |
@@ -78,3 +80,5 @@ Cada aporte se sube primero a este repositorio y después se copia sin cambios a
 | `src/c_ranking/AlertRanking.java` (S07) | `8818be4` | `ac7d069` |
 | `src/c_ranking/AccountStats.java` (S10) | `6ac4311` | `1d74f89` |
 | Registro de ambos en el CONTRIBUTIONS del global | — | `8315581` |
+| `src/c_ranking/FraudEngine.java` (S13) | `655f5f8` | `c08c14b` |
+| Registro de `FraudEngine` en el CONTRIBUTIONS del global | — | `88ef6a9` |
