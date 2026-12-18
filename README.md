@@ -35,6 +35,7 @@ src/comun/            copia sin cambios del Rol A (repositorio global)
 src/a_ledger/         copia sin cambios del Rol A (repositorio global)
 src/b_grafo/          copia sin cambios del Rol B (repositorio global)
 tests/                pruebas
+data/demo/            datos de demostración (copia sin cambios del repositorio global)
 docs/evidencia/C.md   ficha de evidencia (13 semanas)
 docs/research/C.md    investigación CS166 del Rol C
 experiments/          configuración de las corridas

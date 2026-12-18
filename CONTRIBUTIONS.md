@@ -21,6 +21,7 @@
 | Bajas en el BST del corte de auditoría (S05) | `deactivateAccount` y `splice` dentro de `src/a_ledger/AccountOrder.java` (archivo del Rol A, según el plan del grupo) | Comprobación a mano de S05 (8 casos): cuenta ausente, hoja, nodo con un hijo (`splice`), raíz con dos hijos (sucesor 55), inorder = [20, 30, 55, 60, 70], vaciar el árbol, un solo nodo. Con `FraudEngine` (3 casos más): la cuenta sale del corte al expirar su única transferencia y el corte coincide con el recálculo | Integrada en el archivo del Rol A |
 | Motor integrado y publicación de alertas (S13) | `src/c_ranking/FraudEngine.java` | Compila (`bash test.sh`). Pruebas S13 del modelo (11 casos): tras alta, reenvío y expiración, vistas y alertas = recálculo; cada alerta cita cuentas y transferencias vigentes; expirar hacia atrás se rechaza sin mutar; un lote con conflicto se revierte y el estado queda idéntico. Las pruebas S07 y S10 originales, que usan el motor, también pasan (23 casos) | Implementada |
 | Evaluación de las alertas con etiquetas separadas | `src/c_ranking/Evaluator.java` | Compila (`bash test.sh`). Comprobación a mano (12 casos): con `data/demo`, regla `sim` y k = 5 da 3 VP y 2 FP, precisión = recall = 0.6; invertir las etiquetas no cambia las alertas; sin alertas o sin positivos la métrica es NA; un `labels.csv` inválido se rechaza (cabecera, etiqueta, cuenta desconocida o repetida, campos) | Implementada |
+| Incorporar desde el global el bloque 3 del Rol A y los datos de demostración | `src/a_ledger/Generator.java`, `src/a_ledger/IbmImporter.java`, `data/demo/` | Copias idénticas al global; `bash test.sh` compila 20 archivos | Hecha |
 
 ## Registro de cambios
 
@@ -34,6 +35,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-14 23:12 | `6ac4311` | `src/c_ranking/AccountStats.java` | Map de frecuencias y Set de contrapartes (S10), código adaptado del curso, 1 concepto declarado | `bash test.sh` y comprobación a mano de S10 (16 casos) | Compila 9 archivos; S10 correcto |
 | 2026-12-15 21:35 | `6104fcb` | 7 archivos en `src/a_ledger/`, `src/b_grafo/`, `src/comun/` | Copia sin cambios del bloque 2 y `CsvIO` desde el global; tarea S05 | `bash test.sh`, comparación con el global y comprobación a mano de S05 (8 casos) | Compila 16 archivos; copias idénticas; S05 correcto |
 | 2026-12-16 19:08 | `655f5f8` | `src/c_ranking/FraudEngine.java` | Motor integrado (S13), código adaptado del curso, 2 conceptos declarados; usos de las clases de los compañeros | `bash test.sh`; pruebas S13 y S05 del modelo (22 casos) y S07 y S10 originales (23 casos) | Compila 17 archivos; todo correcto |
+| 2026-12-17 19:52 | `e02cf7b` | `src/c_ranking/Evaluator.java` | Evaluación con precisión y recall, con las etiquetas separadas del motor | `bash test.sh` y comprobación a mano con `data/demo` (12 casos) | Compila 18 archivos; precisión 0.6 en demo |
 
 ## Colaboraciones
 
@@ -60,6 +62,9 @@ Copias sin cambios, tomadas del repositorio global.
 | `src/a_ledger/TransferWindow.java` | Marco Antonio Huamani Bonifacio (Rol A) | `b8b3e6e` | Ventana de transferencias vigentes (lista doblemente enlazada) | Ventana de transferencias vigentes de `FraudEngine` (alta, expiración y reversión) |
 | `src/b_grafo/AccountGraph.java` | Steven Alexander Villanueva Navarro (Rol B) | `ac09690` | Grafo de cuentas: BFS, DFS de tres colores y componentes | `publishAlerts` arma el grafo de la ventana: componentes, ciclo y alcance a 2 saltos (BFS) |
 | `src/b_grafo/TransferBatch.java` | Steven Alexander Villanueva Navarro (Rol B) | `16a0e0c` | Lote con cola FIFO y reversión LIFO | `FraudEngine.appendBatch` usa su cola FIFO y `replayBatch`; `FraudEngine` implementa `BatchTarget` |
+| `src/a_ledger/Generator.java` | Marco Antonio Huamani Bonifacio (Rol A) | `8573188` | Generador sintético de transferencias con semilla | — |
+| `src/a_ledger/IbmImporter.java` | Marco Antonio Huamani Bonifacio (Rol A) | `ec46d55` | Importador de datasets externos de IBM | — |
+| `data/demo/` (`accounts.csv`, `tx.csv`, `labels.csv`) | Marco Antonio Huamani Bonifacio (Rol A) | `7c4a922` | Datos de demostración: 12 cuentas, transferencias (con filas inválidas a propósito) y etiquetas | Comprobación a mano de `Evaluator` (precisión 0.6) |
 
 ## Código adaptado del curso
 
