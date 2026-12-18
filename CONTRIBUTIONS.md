@@ -23,6 +23,7 @@
 | Evaluación de las alertas con etiquetas separadas | `src/c_ranking/Evaluator.java` | Compila (`bash test.sh`). Comprobación a mano (12 casos): con `data/demo`, regla `sim` y k = 5 da 3 VP y 2 FP, precisión = recall = 0.6; invertir las etiquetas no cambia las alertas; sin alertas o sin positivos la métrica es NA; un `labels.csv` inválido se rechaza (cabecera, etiqueta, cuenta desconocida o repetida, campos) | Implementada |
 | Incorporar desde el global el bloque 3 del Rol A y los datos de demostración | `src/a_ledger/Generator.java`, `src/a_ledger/IbmImporter.java`, `data/demo/` | Copias idénticas al global; `bash test.sh` compila 20 archivos | Hecha |
 | Consola del flujo completo y campañas experimentales | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`; `run.sh` con `data/demo` por defecto | `bash run.sh`: 26 filas aceptadas, 1 reenvío, 4 rechazadas, 1 conflicto con su lote revertido; 5 alertas; precisión 0.6; verificación contra recálculo OK; salida en `results/demo/`, igual a la del modelo. `Main generate` + `run` sobre 64 cuentas: verificación OK. Entrada inexistente o k negativo: código de salida 2 | Implementada |
+| Pruebas del Rol C | `tests/TestsC.java`; `tests/Tests.java` (ejecutor con los casos del Rol C) | `bash test.sh`: 62 aserciones correctas, 0 fallidas (S05: 11, S07: 9, S10: 14, S13: 11, CS166C: 7, BORDES: 10). `bash test.sh --case S07` corre un solo caso; un caso inexistente sale con código 2 | Implementada |
 
 ## Registro de cambios
 
@@ -39,6 +40,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-17 19:52 | `e02cf7b` | `src/c_ranking/Evaluator.java` | Evaluación con precisión y recall, con las etiquetas separadas del motor | `bash test.sh` y comprobación a mano con `data/demo` (12 casos) | Compila 18 archivos; precisión 0.6 en demo |
 | 2026-12-17 20:05 | `b593bbd` | `DECLARACIONES.md` | 2 conceptos de `Evaluator`: precisión y recall, separación de etiquetas | — | — |
 | 2026-12-17 20:05 | `12bdb23` | `src/a_ledger/Generator.java`, `IbmImporter.java`, `data/demo/` | Copia sin cambios del bloque 3 y de los datos de demostración desde el global | `bash test.sh` y comparación con el global | Compila 20 archivos; copias idénticas |
+| 2026-12-17 20:31 | `39dc803` | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`, `run.sh`, `results/demo/` | Consola, campañas experimentales y resúmenes; `run.sh` con `data/demo` por defecto; 3 conceptos declarados | `bash run.sh`, `Main generate` + `run`, argumentos inválidos | 5 alertas, precisión 0.6, verificación OK; salida igual a la del modelo |
 
 ## Colaboraciones
 
@@ -68,6 +70,7 @@ Copias sin cambios, tomadas del repositorio global.
 | `src/a_ledger/Generator.java` | Marco Antonio Huamani Bonifacio (Rol A) | `8573188` | Generador sintético de transferencias con semilla | `Main generate` crea datos sintéticos; `Benchmark` genera la entrada de cada corrida de las campañas |
 | `src/a_ledger/IbmImporter.java` | Marco Antonio Huamani Bonifacio (Rol A) | `ec46d55` | Importador de datasets externos de IBM | `Main import-ibm` convierte el archivo de IBM para la campaña externa |
 | `data/demo/` (`accounts.csv`, `tx.csv`, `labels.csv`) | Marco Antonio Huamani Bonifacio (Rol A) | `7c4a922` | Datos de demostración: 12 cuentas, transferencias (con filas inválidas a propósito) y etiquetas | Entrada por defecto de `bash run.sh`; comprobación a mano de `Evaluator` (precisión 0.6) |
+| `tests/Check.java` | Marco Antonio Huamani Bonifacio (Rol A), archivo común | `f42c831` | Utilidades de aserción de las pruebas (`begin`, `equal`, `isTrue`, `sameAlerts`) | Todas las aserciones de `TestsC` y el resumen final de `Tests` |
 
 ## Código adaptado del curso
 
@@ -90,3 +93,5 @@ Cada aporte se sube primero a este repositorio y después se copia sin cambios a
 | Registro de ambos en el CONTRIBUTIONS del global | — | `8315581` |
 | `src/c_ranking/FraudEngine.java` (S13) | `655f5f8` | `c08c14b` |
 | Registro de `FraudEngine` en el CONTRIBUTIONS del global | — | `88ef6a9` |
+| `src/c_ranking/Evaluator.java` | `e02cf7b` | `4b5ec5e` |
+| `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java` | `39dc803` | `7f2a217` |
