@@ -43,6 +43,7 @@ Cada fila corresponde a un commit. El SHA de un commit solo se conoce después d
 | 2026-12-17 20:05 | `12bdb23` | `src/a_ledger/Generator.java`, `IbmImporter.java`, `data/demo/` | Copia sin cambios del bloque 3 y de los datos de demostración desde el global | `bash test.sh` y comparación con el global | Compila 20 archivos; copias idénticas |
 | 2026-12-17 20:31 | `39dc803` | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java`, `run.sh`, `results/demo/` | Consola, campañas experimentales y resúmenes; `run.sh` con `data/demo` por defecto; 3 conceptos declarados | `bash run.sh`, `Main generate` + `run`, argumentos inválidos | 5 alertas, precisión 0.6, verificación OK; salida igual a la del modelo |
 | 2026-12-17 21:33 | `96ffa25` | `tests/TestsC.java`, `tests/Tests.java`, `tests/Check.java` | Pruebas del Rol C y su ejecutor | `bash test.sh` | 62 aserciones correctas, 0 fallidas |
+| 2026-12-17 22:52 | `a4b2245` | `docs/research/C.md`, `docs/evidencia/C.md` | Fichas de investigación CS166-C y de evidencia | Trazas y campaña `cs166` ejecutadas con el código de este repositorio | Coinciden con lo citado y con el resumen del global |
 
 ## Colaboraciones
 
@@ -98,3 +99,7 @@ Cada aporte se sube primero a este repositorio y después se copia sin cambios a
 | `src/c_ranking/Evaluator.java` | `e02cf7b` | `4b5ec5e` |
 | `src/c_ranking/Main.java`, `Benchmark.java`, `Summarize.java` | `39dc803` | `7f2a217` |
 | `tests/TestsC.java` y el ejecutor común `tests/Tests.java` (completo, con los casos de A, B y C) | `96ffa25` | `d377f5a` |
+| `docs/research/C.md` y `docs/evidencia/C.md` | `a4b2245` | `31fadec` |
+| Registro de `Evaluator`, `Main`, pruebas y fichas en el CONTRIBUTIONS del global | — | `a553d7f` |
+
+En el global, `bash test.sh` da 198 aserciones correctas y 0 fallidas, y `bash run.sh` publica 5 alertas con precisión 0.6 y verificación OK.
